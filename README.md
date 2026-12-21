@@ -14,6 +14,21 @@ A fan-made practice tool, not connected to or endorsed by Ken Carter or the film
 
 Practice chips only. Counting in your head is legal, but casinos can ask counters to leave.
 
+## Status now (Dec 21, 2026)
+
+| Item | State |
+|---|---|
+| Live site | Up, on GitHub Pages |
+| Logins and saving | Working through Supabase. Confirmed with real sign-ups |
+| Confirmation email | Off by choice |
+| Admin | Set up, with a Players page |
+| Automated tests | 21 passing: 13 for the rules, strategy and progress, 8 for database privacy |
+
+**Not done yet**
+- Password-reset emails use Supabase's test sender, so they may not reach players. Real resets are untested.
+- Google sign-in is built but switched off.
+- The bankroll simulator from the first version was not carried over.
+
 ## How it is built
 
 Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages. Supabase handles logins and the database. Without Supabase settings the app still works and saves in the browser.
@@ -61,3 +76,28 @@ npm test
 ```
 
 Third-party files in `vendor/`: supabase-js (MIT) and Barlow (SIL Open Font License).
+
+## Project history
+
+Newest last. Add a dated entry for each change, and update "Status now" above.
+
+**Dec 12 to 20, 2026: first versions.** A single-page tutor, before this repository. It taught card values, running count, true count and play. A second version added a gentler first lesson, saved progress and a progress page.
+
+**Dec 20, 2026: this app.**
+- Rebuilt as a website with 16 lessons, points, streaks, a daily goal and extra practice on missed questions.
+- Created Coach Whitlock, an original character who calls players by title and last name.
+- Added the dealing drill (adjustable speed, hidden count checks), instant strategy correction, and table rules for decks, soft 17, splits and shuffle point.
+- Calculated strategy charts for every rule set from exact card odds. Fixed an early error that split fives, and matched the 6-deck charts to published ones.
+- Wrote the accounts, saving and privacy rules, and tested them on a local database, including lost connections and account deletion.
+- Fixed the gym's "True count" setting, which asked for the true count but graded the running count.
+- Published to GitHub and GitHub Pages.
+
+**Dec 21, 2026: accounts live, new name.**
+- Removed the confirmation email from sign-up.
+- Connected Supabase: created the tables, set the login address and an 8-character minimum password, and added the public key.
+- Confirmed that real accounts save progress, and set up the admin.
+- Renamed the app from Count Coach to Coach Carter, with a note that it is not connected to the film or Ken Carter.
+- Gave Coach Whitlock happy and strict reactions in drills, at the table, on results and on the Progress page.
+- Made updates load fresh files, so browsers stop showing old versions.
+- Fixed the wrong intro when replaying "Meet the cards".
+- Added this history, and a card on [the portfolio site](https://varonmiranda.github.io/).
