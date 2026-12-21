@@ -1,0 +1,10 @@
+# Login settings for the hosted project. Only what is listed here is pushed; everything else stays as set in the dashboard.
+project_id = "blackjack-coach"
+
+[auth]
+site_url = "https://varonmiranda.github.io/blackjack-coach/"
+additional_redirect_urls = ["https://varonmiranda.github.io/blackjack-coach/"]
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = false

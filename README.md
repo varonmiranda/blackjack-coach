@@ -41,6 +41,8 @@ The charts are worked out from exact card odds for each rule set and checked aga
 
 For Google sign-in, turn it on under **Authentication > Sign In / Providers** and set `GOOGLE_SIGN_IN` to `true`. Password resets are the only emails the app sends. For those to reach players, add your own email sender under **Authentication > Emails**, because the built-in one is only for testing.
 
+The login settings in steps 3 and 4 are also in [`supabase/config.toml`](supabase/config.toml). With the Supabase command-line tool linked to the project, `supabase db push --remote` and `supabase config push` do steps 2 to 4.
+
 ## Privacy
 
 Players can read and add only their own rows. The database enforces this, not the page. Admins can see every player's email, name and progress. Players can delete their account and everything in it. Tests for these rules are in `test/database.test.mjs`.
