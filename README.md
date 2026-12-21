@@ -100,4 +100,4 @@ Newest last. Add a dated entry for each change, and update "Status now" above.
 - Gave Coach Whitlock happy and strict reactions in drills, at the table, on results and on the Progress page.
 - Made updates load fresh files, so browsers stop showing old versions.
 - Fixed the wrong intro when replaying "Meet the cards".
-- Added this history, and a card on [the portfolio site](https://varonmiranda.github.io/).
+- Added this history, and a card on [the portfolio site](https://varonmiranda.github.io/), titled Coach Carter.
