@@ -1,4 +1,4 @@
-# Count Coach
+# Coach Carter
 
 A blackjack card-counting trainer with short lessons, a strict coach, and progress that follows you between devices.
 
@@ -9,6 +9,8 @@ A blackjack card-counting trainer with short lessons, a strict coach, and progre
 - **Live table:** Coach stops you on every play that isn't basic strategy.
 - **Table rules:** 1, 2, 4, 6 or 8 decks, dealer stands or hits on soft 17, double after split on or off, and how deep the shoe is dealt. The strategy chart changes to match.
 - **Progress:** weak spots ranked worst first, a workout built from them, streaks, and your history from joining to table-ready.
+
+A fan-made practice tool, not connected to or endorsed by Ken Carter or the film *Coach Carter*. The coach in the app, Coach Whitlock, is a made-up character.
 
 Practice chips only. Counting in your head is legal, but casinos can ask counters to leave.
 
