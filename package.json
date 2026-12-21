@@ -1,0 +1,7 @@
+{
+  "name": "blackjack-coach",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test 'test/*.mjs'", "strategy": "node tools/make-strategy.mjs" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.3" }
+}

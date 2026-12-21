@@ -1,0 +1,20 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as X from '../js/rules.js';import * as D from '../js/state.js';import {LINES,fill,whoName} from '../js/coach.js';
+const six={decks:6,h17:false,das:true},c=(...r)=>r.map(x=>({r:x,s:X.SUITS[0]})),p=(cs,u,r=six,...x)=>X.play(c(...cs),c(u)[0],r,...x);
+const ups=['2','3','4','5','6','7','8','9','10','A'],row=(cs,r)=>ups.map(u=>p(cs,u,r)).join('');
+test('a deck counts to zero',()=>{for(const d of[1,2,4,6,8]){const s=X.shoe(d);assert.equal(s.length,52*d);assert.equal(s.reduce((a,x)=>a+X.hl(x.r),0),0)}});
+// Published 6-deck chart, dealer stands on soft 17, double after split
+test('6-deck S17 chart',()=>{const want={'10,2':'HHSSSHHHHH','10,3':'SSSSSHHHHH','10,6':'SSSSSHHHHH','10,7':'SSSSSSSSSS','5,4':'HDDDDHHHHH','6,4':'DDDDDDDDHH','6,5':'DDDDDDDDDH','A,2':'HHHDDHHHHH','A,4':'HHDDDHHHHH','A,6':'HDDDDHHHHH','A,7':'SDDDDSSHHH','A,8':'SSSSSSSSSS','2,2':'PPPPPPHHHH','4,4':'HHHPPHHHHH','5,5':'DDDDDDDDHH','6,6':'PPPPPHHHHH','7,7':'PPPPPPHHHH','8,8':'PPPPPPPPPP','9,9':'PPPPPSPPSS','10,10':'SSSSSSSSSS','A,A':'PPPPPPPPPP'};
+ for(const[h,w]of Object.entries(want))assert.equal(row(h.split(',')),w,h)});
+test('what changes when the dealer hits soft 17',()=>{const r={...six,h17:true};assert.equal(p(['6','5'],'A',r),'D');assert.equal(p(['A','7'],'2',r),'D');assert.equal(p(['A','8'],'6',r),'D')});
+test('without double after split',()=>{const r={...six,das:false};assert.equal(row(['2','2'],r),'HHPPPPHHHH');assert.equal(row(['4','4'],r),'HHHHHHHHHH');assert.equal(row(['6','6'],r),'HPPPPHHHHH')});
+test('longer hands',()=>{assert.equal(p(['5','3','3'],'6'),'H');assert.equal(p(['A','2','5'],'4'),'S');assert.equal(p(['A','A','4'],'5'),'H');assert.equal(p(['10','6','5'],'10'),'S');assert.equal(p(['2','2'],'10'),'H');assert.equal(p(['A','A'],'6',six,false,false),'H')});
+test('every rule set answers every hand',()=>{for(const decks of[1,2,4,6,8])for(const h17 of[true,false])for(const das of[true,false])for(const a of X.RANKS)for(const b of X.RANKS)for(const u of X.RANKS)assert.match(p([a,b],u,{decks,h17,das}),/^[HSDP]$/)});
+test('true counts',()=>{assert.equal(X.trueCount(7,2.5),2);assert.equal(X.trueCount(-7,2.5),-2);assert.ok(X.trueOk(-3,-7,2.5));assert.ok(!X.trueOk(3,7,2.5));assert.ok(Object.is(X.trueCount(-1,4),0))});
+test('count-based plays',()=>{const d=(h,u,tc,r=six)=>X.devPlay(c(...h),c(u)[0],tc,r,true,h[0]===h[1]);assert.equal(d(['10','6'],'10',0),'S');assert.equal(d(['10','6'],'10',-1),'H');assert.equal(d(['10','10'],'6',4),'P');assert.equal(d(['8','8'],'10',3),null);assert.equal(d(['10','6'],'10',2,{...six,h17:true}),null)});
+test('hand keys round-trip',()=>{for(let i=0;i<3000;i++){const h=X.dealHand('any'),k=X.handKey(h.cs,h.up),g=X.fromKey(k);assert.equal(X.handKey(g.cs,g.up),k)}});
+test('merging two devices keeps both and is repeatable',()=>{const a=D.base(),b=D.base();a.upd=1;b.upd=2;D.answer(a,1,true,500,'1:K');D.answer(b,2,false,900,'s:run');a.pass['values-1']=5;b.pass['values-1']=9;a.log=[{id:'x',t:1}];b.log=[{id:'y',t:2}];
+ const m=D.merge(a,b);assert.ok(m.it['1:K']&&m.it['s:run']&&m.lv[1]&&m.lv[2]);assert.equal(m.pass['values-1'],5);assert.equal(m.log.length,2);assert.deepEqual(D.merge(m,b),m);assert.deepEqual(D.merge(b,m),m)});
+test('a reset beats older progress',()=>{const a=D.base(),b=D.base();D.answer(a,1,true,1);a.upd=9;b.epoch=5;assert.deepEqual(D.merge(a,b).day,{})});
+test('hostile saved data is made harmless',()=>{const n=D.norm({lv:{1:{n:'<img>',ok:1}},it:{'1:K':null},log:[null,{x:5,ok:'<b>'}],chips:'x',who:{last:7}});assert.equal(n.lv[1].n,0);assert.equal(n.log[1].ok,0);assert.equal(n.chips,0);assert.equal(n.who.last,'7');assert.doesNotThrow(()=>D.weakSpots(n));assert.doesNotThrow(()=>D.norm(null))});
+test('coach always fills in the name',()=>{assert.equal(whoName({title:'Ms.',last:'Chen'}),'Ms. Chen');for(const l of Object.values(LINES).flat())assert.doesNotMatch(fill(l,{title:'Mr.',last:'Lee'},{days:3,weak:'w',next:'n',n:5}),/[{}]/)});

@@ -1,0 +1,52 @@
+# Count Coach
+
+A blackjack card-counting trainer with short lessons, a strict coach, and progress that follows you between devices.
+
+**Play it:** https://varonmiranda.github.io/blackjack-coach/
+
+- **Path:** 16 lessons in six units: card values, running count, true count, basic strategy, live table, bets and deviations.
+- **Dealing drill:** you set the speed (0.15 to 2.5 seconds a card). The count stays hidden until Coach asks for the running or true count, at random or at the end.
+- **Live table:** Coach stops you on every play that isn't basic strategy.
+- **Table rules:** 1, 2, 4, 6 or 8 decks, dealer stands or hits on soft 17, double after split on or off, and how deep the shoe is dealt. The strategy chart changes to match.
+- **Progress:** weak spots ranked worst first, a workout built from them, streaks, and your history from joining to table-ready.
+
+Practice chips only. Counting in your head is legal, but casinos can ask counters to leave.
+
+## How it is built
+
+Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages. Supabase handles logins and the database. Without Supabase settings the app still works and saves in the browser.
+
+| Path | What it does |
+|---|---|
+| `js/app.js` | Pages, lessons, dealing drill, live table |
+| `js/rules.js` | Cards, counting, strategy lookups |
+| `js/strategy-data.js` | Strategy charts, calculated by `tools/make-strategy.mjs` |
+| `js/state.js` | A player's record, and combining it across devices |
+| `js/cloud.js` | Logins and saving |
+| `js/coach.js` | Coach Whitlock's lines and drawing |
+| `supabase/schema.sql` | Tables, privacy rules and functions |
+
+The charts are worked out from exact card odds for each rule set and checked against the published 6-deck chart. The edge, bet ramp and 18 count-based plays use common rules of thumb. Count-based plays apply with 4 or more decks when the dealer stands on soft 17.
+
+## Connect Supabase
+
+1. Create a project at [supabase.com](https://supabase.com/dashboard).
+2. Open **SQL Editor**, paste all of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**.
+3. Under **Authentication > URL Configuration**, set both the Site URL and a Redirect URL to the live address above.
+4. Put the project URL and the **publishable** key in [`config.js`](config.js). Never put the secret key there.
+5. Sign up in the app, then run the last line of `schema.sql` with your email to become the admin.
+
+For Google sign-in, turn it on under **Authentication > Sign In / Providers** and set `GOOGLE_SIGN_IN` to `true`. Before inviting many people, add your own email sender under **Authentication > Emails**, because the built-in one is only for testing.
+
+## Privacy
+
+Players can read and add only their own rows. The database enforces this, not the page. Admins can see every player's email, name and progress. Players can delete their account and everything in it. Tests for these rules are in `test/database.test.mjs`.
+
+## Tests
+
+```
+npm install
+npm test
+```
+
+Third-party files in `vendor/`: supabase-js (MIT) and Barlow (SIL Open Font License).
