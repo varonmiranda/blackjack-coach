@@ -1,4 +1,4 @@
-# Coach Carter
+# Coach
 
 A blackjack card-counting trainer with short lessons, a strict coach, and progress that follows you between devices.
 
@@ -10,7 +10,7 @@ A blackjack card-counting trainer with short lessons, a strict coach, and progre
 - **Table rules:** 1, 2, 4, 6 or 8 decks, dealer stands or hits on soft 17, double after split on or off, and how deep the shoe is dealt. The strategy chart changes to match.
 - **Progress:** weak spots ranked worst first, a workout built from them, streaks, and your history from joining to table-ready.
 
-A fan-made practice tool, not connected to or endorsed by Ken Carter or the film *Coach Carter*. The coach in the app, Coach Whitlock, is a made-up character.
+Coach is a made-up character.
 
 Practice chips only. Counting in your head is legal, but casinos can ask counters to leave.
 
@@ -40,7 +40,7 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages. Supab
 | `js/strategy-data.js` | Strategy charts, calculated by `tools/make-strategy.mjs` |
 | `js/state.js` | A player's record, and combining it across devices |
 | `js/cloud.js` | Logins and saving |
-| `js/coach.js` | Coach Whitlock's lines and drawing |
+| `js/coach.js` | Coach's lines and drawing |
 | `supabase/migrations/` | Tables, privacy rules and functions |
 
 The charts are worked out from exact card odds for each rule set and checked against the published 6-deck chart. The edge, bet ramp and 18 count-based plays use common rules of thumb. Count-based plays apply with 4 or more decks when the dealer stands on soft 17.
@@ -101,3 +101,4 @@ Newest last. Add a dated entry for each change, and update "Status now" above.
 - Made updates load fresh files, so browsers stop showing old versions.
 - Fixed the wrong intro when replaying "Meet the cards".
 - Added this history, and a card on [the portfolio site](https://varonmiranda.github.io/), titled Coach Carter.
+- Renamed the app to Coach. The character no longer has a surname and introduces himself as "your coach". The portfolio card now matches.

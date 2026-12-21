@@ -1,8 +1,8 @@
-// Coach Whitlock: an original character. Strict, fair, and convinced blackjack is a sport.
+// Coach: an original character. Strict, fair, and convinced blackjack is a sport.
 // {who} is "Mr. Miranda", "Ms. Chen" or just the last name.
-import {pick} from './rules.js?v=20261221b';
+import {pick} from './rules.js?v=20261221c';
 export const LINES={
- first:['Welcome, {who}. I’m Coach Whitlock. In my gym everybody is called by a proper name, because I expect proper work.'],
+ first:['Welcome, {who}. I’m your coach. In my gym everybody is called by a proper name, because I expect proper work.'],
  hello:['Good to see you, {who}. Shoes tied, phone away, head up. Let’s work.','{who}. You showed up. That’s the part most people skip.','Blackjack is a sport, {who}. The shoe is the other team, and it never gets tired.','Take your place, {who}. Champions are built on days nobody is watching.'],
  today:['Goal met today, {who}. Anything after this is what your opponents didn’t do.','You kept your word today, {who}. That matters more to me than the score.'],
  back:['{who}. You’ve been gone {days} days. The count doesn’t keep itself warm. Back on the floor.','{days} days, {who}. I don’t need the reason. I need the first drill.'],
@@ -38,7 +38,7 @@ export const whoName=w=>w?.last?((w.title?w.title+' ':'')+w.last):'rookie';
 export const say=(k,w,x={})=>fill(pick(LINES[k]),w,x);
 export const fill=(t,w,x={})=>t.replace(/\{(\w+)\}/g,(m,k)=>k==='who'?whoName(w):x[k]??m).replace(/^./,c=>c.toUpperCase());
 // mood: calm, proud or stern
-// Coach Whitlock, an original character. Moods: proud (right), stern (wrong), calm (everything else).
+// Coach, an original character. Moods: proud (right), stern (wrong), calm (everything else).
 export function face(mood='calm',size=96){const M={
  proud:{brow:'M36 44q6-6 12-2M62 42q6-4 12 2',eyes:'<path d="M37 55q5-6 10 0M63 55q5-6 10 0" stroke="#2b1a12" stroke-width="3" fill="none" stroke-linecap="round"/>',mouth:'<path d="M43 69h24q-2 14-12 14t-12-14z" fill="#5b1f1a"/><path d="M44 69h22l-1 5H45z" fill="#fff"/>',cheeks:'<circle cx="35" cy="63" r="4" fill="#c97b58"/><circle cx="75" cy="63" r="4" fill="#c97b58"/>',arm:'<path d="M94 122V98" stroke="#8f1d28" stroke-width="15" stroke-linecap="round"/><rect x="85" y="76" width="19" height="17" rx="6" fill="#a06b48"/><path d="M90 79V64" stroke="#a06b48" stroke-width="8" stroke-linecap="round"/>'},
  stern:{brow:'M35 44l14 7M75 44l-14 7',eyes:'<path d="M37 53h11M62 53h11" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round"/>',mouth:'<path d="M45 78q10-9 20 0" stroke="#5b2f22" stroke-width="3.5" fill="none" stroke-linecap="round"/>',cheeks:'<path d="M53 44v5M57 44v5" stroke="#7a4b30" stroke-width="1.8" stroke-linecap="round"/>',arm:'<path d="M94 122V98" stroke="#8f1d28" stroke-width="15" stroke-linecap="round"/><rect x="86" y="75" width="17" height="18" rx="6" fill="#a06b48"/><path d="M91 78V54" stroke="#a06b48" stroke-width="7" stroke-linecap="round"/>'},
