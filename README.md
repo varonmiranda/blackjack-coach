@@ -33,10 +33,11 @@ The charts are worked out from exact card odds for each rule set and checked aga
 1. Create a project at [supabase.com](https://supabase.com/dashboard).
 2. Open **SQL Editor**, paste all of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**.
 3. Under **Authentication > URL Configuration**, set both the Site URL and a Redirect URL to the live address above.
-4. Put the project URL and the **publishable** key in [`config.js`](config.js). Never put the secret key there.
-5. Sign up in the app, then run the last line of `schema.sql` with your email to become the admin.
+4. Under **Authentication > Sign In / Providers > Email**, turn off **Confirm email**, so players are signed in as soon as they sign up and no email is sent.
+5. Put the project URL and the **publishable** key in [`config.js`](config.js). Never put the secret key there.
+6. Sign up in the app, then run the last line of `schema.sql` with your email to become the admin.
 
-For Google sign-in, turn it on under **Authentication > Sign In / Providers** and set `GOOGLE_SIGN_IN` to `true`. Before inviting many people, add your own email sender under **Authentication > Emails**, because the built-in one is only for testing.
+For Google sign-in, turn it on under **Authentication > Sign In / Providers** and set `GOOGLE_SIGN_IN` to `true`. Password resets are the only emails the app sends. For those to reach players, add your own email sender under **Authentication > Emails**, because the built-in one is only for testing.
 
 ## Privacy
 
