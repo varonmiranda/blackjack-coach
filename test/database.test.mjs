@@ -1,7 +1,7 @@
-// Runs supabase/schema.sql on an in-memory Postgres and checks who can read and change what.
+// Runs supabase/migrations/20261221000000_count_coach.sql on an in-memory Postgres and checks who can read and change what.
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {PGlite} from '@electric-sql/pglite';
-const sql=readFileSync(new URL('../supabase/schema.sql',import.meta.url),'utf8');
+const sql=readFileSync(new URL('../supabase/migrations/20261221000000_count_coach.sql',import.meta.url),'utf8');
 const A='00000000-0000-0000-0000-00000000000a',B='00000000-0000-0000-0000-00000000000b',C='00000000-0000-0000-0000-00000000000c';
 const db=new PGlite();
 await db.exec(`create role anon;create role authenticated;create schema auth;

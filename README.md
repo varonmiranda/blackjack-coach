@@ -24,18 +24,20 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages. Supab
 | `js/state.js` | A player's record, and combining it across devices |
 | `js/cloud.js` | Logins and saving |
 | `js/coach.js` | Coach Whitlock's lines and drawing |
-| `supabase/schema.sql` | Tables, privacy rules and functions |
+| `supabase/migrations/` | Tables, privacy rules and functions |
 
 The charts are worked out from exact card odds for each rule set and checked against the published 6-deck chart. The edge, bet ramp and 18 count-based plays use common rules of thumb. Count-based plays apply with 4 or more decks when the dealer stands on soft 17.
 
 ## Connect Supabase
 
 1. Create a project at [supabase.com](https://supabase.com/dashboard).
-2. Open **SQL Editor**, paste all of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**.
+2. Create the tables, either way:
+   - **From GitHub:** in **Project Settings > Integrations**, connect this repository, set the working directory to `.`, turn on **Deploy to production** and enable it. Files in `supabase/migrations` are applied on the next push to `main`.
+   - **By hand:** paste all of [`supabase/migrations/20261221000000_count_coach.sql`](supabase/migrations/20261221000000_count_coach.sql) into **SQL Editor** and press **Run**.
 3. Under **Authentication > URL Configuration**, set both the Site URL and a Redirect URL to the live address above.
 4. Under **Authentication > Sign In / Providers > Email**, turn off **Confirm email**, so players are signed in as soon as they sign up and no email is sent.
 5. Put the project URL and the **publishable** key in [`config.js`](config.js). Never put the secret key there.
-6. Sign up in the app, then run the last line of `schema.sql` with your email to become the admin.
+6. Sign up in the app, then run the last line of that SQL file with your email to become the admin.
 
 For Google sign-in, turn it on under **Authentication > Sign In / Providers** and set `GOOGLE_SIGN_IN` to `true`. Password resets are the only emails the app sends. For those to reach players, add your own email sender under **Authentication > Emails**, because the built-in one is only for testing.
 
