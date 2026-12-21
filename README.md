@@ -49,6 +49,10 @@ The login settings in steps 3 and 4 are also in [`supabase/config.toml`](supabas
 
 Players can read and add only their own rows. The database enforces this, not the page. Admins can see every player's email, name and progress. Players can delete their account and everything in it. Tests for these rules are in `test/database.test.mjs`.
 
+## Publishing a change
+
+Change the `?v=` tag in `index.html` and the `js/` imports to a new value, the same everywhere, so browsers load the new files together.
+
 ## Tests
 
 ```

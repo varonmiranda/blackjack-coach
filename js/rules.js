@@ -1,5 +1,5 @@
 // Cards, counting and strategy. No page code here, so it can be tested on its own.
-import {STRATEGY} from './strategy-data.js';
+import {STRATEGY} from './strategy-data.js?v=20261221b';
 export const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],TENS=['10','J','Q','K'];
 export const SUITS=['♠︎','♥︎','♦︎','♣︎'];
 export const NAME={H:'Hit',S:'Stand',D:'Double',P:'Split',Y:'Take insurance',N:'No insurance'};

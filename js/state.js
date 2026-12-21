@@ -1,5 +1,5 @@
 // One player's record: scores, weak spots, history and settings.
-import {DEV,keyLabel} from './rules.js';
+import {DEV,keyLabel} from './rules.js?v=20261221b';
 export const pad2=n=>String(n).padStart(2,'0');
 export const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
 export const DEFAULTS={speed:900,per:1,decks:6,h17:false,das:true,pen:75,ask:'running',checks:'random',length:'deck',seats:2};

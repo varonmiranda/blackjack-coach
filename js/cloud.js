@@ -1,6 +1,6 @@
 // Logins and saving. The page works without this; progress then stays in the browser.
-import {SUPABASE_URL,SUPABASE_KEY,GOOGLE_SIGN_IN} from '../config.js';
-import {base,copy,merge,norm} from './state.js';
+import {SUPABASE_URL,SUPABASE_KEY,GOOGLE_SIGN_IN} from '../config.js?v=20261221b';
+import {base,copy,merge,norm} from './state.js?v=20261221b';
 const KEY='countcoach.v2',OUT='countcoach.out';
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const keyFor=u=>u?KEY+'.'+u:KEY;
